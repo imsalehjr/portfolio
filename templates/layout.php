@@ -49,6 +49,8 @@ $home = $isHome ? '' : url('');
             'email' => 'mailto:' . $site['email'],
             'affiliation' => ['@type' => 'CollegeOrUniversity', 'name' => 'Fontys Hogescholen'],
             'knowsAbout' => ['Webdevelopment', 'PHP', 'Websites voor ondernemers'],
+            'knowsLanguage' => ['nl', 'en', 'ar'],
+            'image' => absolute_url('assets/img/saleh-640.webp'),
         ],
         array_filter([
             '@type' => 'ProfessionalService',
@@ -61,7 +63,8 @@ $home = $isHome ? '' : url('');
             'image' => absolute_url('assets/img/og.jpg'),
             'founder' => ['@id' => absolute_url('#saleh')],
             'areaServed' => ['@type' => 'Country', 'name' => 'Nederland'],
-            'knowsLanguage' => ['nl', 'en'],
+            'knowsLanguage' => ['nl', 'en', 'ar'],
+            'address' => ['@type' => 'PostalAddress', 'addressLocality' => $site['city'], 'addressRegion' => 'Noord-Brabant', 'addressCountry' => 'NL'],
         ]),
     ],
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>

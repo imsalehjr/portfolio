@@ -5,13 +5,20 @@ $first = $projects[0];
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
+      <p class="hello">
+        <picture>
+          <source type="image/avif" srcset="<?= e(url('assets/img/saleh-avatar-96.avif')) ?> 1x, <?= e(url('assets/img/saleh-avatar-192.avif')) ?> 2x">
+          <img src="<?= e(url('assets/img/saleh-avatar-96.webp')) ?>" srcset="<?= e(url('assets/img/saleh-avatar-192.webp')) ?> 2x" alt="" width="48" height="48" fetchpriority="high">
+        </picture>
+        <span>Hoi! Ik ben Saleh, webdeveloper uit <?= e($site['city']) ?>.</span>
+      </p>
       <h1 id="hero-title" class="hero-title">
         <span class="hero-line">Nieuwe klanten</span>
         <span class="hero-line">via je website.</span>
-        <span class="hero-line hero-for" aria-hidden="true">Voor jouw <span class="swap" data-swap><?= e($first['type']) ?></span>.</span>
+        <span class="hero-line hero-for" aria-hidden="true">Voor jouw <span class="swap" data-swap><?= e($first['type']) ?></span>.<svg class="sparkles" viewBox="0 0 60 60"><use href="#i-sparkles"></use></svg></span>
         <span class="sr-only">Voor kapsalons, klusbedrijven, autobedrijven en andere lokale zaken.</span>
       </h1>
-      <p class="hero-lead">Ik ben Saleh Ahmed en ik bouw snelle, veilige websites voor lokale ondernemers. Met online afspraken, offerteformulieren en een beheerpaneel dat je zelf gewoon kunt gebruiken.</p>
+      <p class="hero-lead">Ik bouw snelle, veilige websites voor lokale ondernemers. Met online afspraken, offerteformulieren en een beheerpaneel dat je zelf gewoon kunt gebruiken.</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-large" href="#contact">Vraag een gratis voorstel aan</a>
         <a class="btn btn-ghost btn-large" href="#werk">Bekijk mijn werk</a>

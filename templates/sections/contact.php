@@ -8,10 +8,10 @@ $error = static fn (string $f): string => isset($errors[$f]) ? '<p class="field-
   <div class="wrap contact-grid">
     <div class="contact-intro">
       <h2 id="contact-title">Vertel me over je zaak</h2>
-      <p>Je krijgt een gratis voorstel, zonder verplichtingen. Je hoort <?= e($site['response_time']) ?> van me.</p>
+      <p>Je krijgt een gratis voorstel, zonder verplichtingen. Je hoort <?= e($site['response_time']) ?> van me. Liever even appen? Dat mag natuurlijk ook.</p>
       <ul class="contact-direct">
 <?php if ($site['whatsapp'] !== ''): ?>
-        <li><a class="direct-link" href="<?= e(whatsapp_url($site)) ?>" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span><strong>WhatsApp</strong><?= e($site['phone_display']) ?></span></a></li>
+        <li><a class="direct-link" href="<?= e(whatsapp_url($site)) ?>" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span><strong>WhatsApp, het snelst</strong><?= e($site['phone_display']) ?></span></a></li>
 <?php endif; ?>
         <li><a class="direct-link" href="mailto:<?= e($site['email']) ?>"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span><strong>E-mail</strong><?= e($site['email']) ?></span></a></li>
       </ul>

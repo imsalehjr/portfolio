@@ -16,7 +16,7 @@ $steps = [
 <?php foreach ($steps as $i => [$title, $text]): ?>
       <li class="step">
         <span class="step-num" aria-hidden="true"><?= $i + 1 ?></span>
-        <h3><?= e($title) ?></h3>
+        <h3><?= e($title) ?><?php if ($i === 1): ?> <span class="sticker">Gratis</span><?php endif; ?></h3>
         <p><?= e($text) ?></p>
       </li>
 <?php endforeach; ?>

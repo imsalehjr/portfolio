@@ -5,11 +5,13 @@ declare(strict_types=1);
 return [
     'name' => 'Saleh Ahmed',
     'role' => 'Websites voor lokale ondernemers',
-    'email' => 'hallo@salehahmed.nl',
-    'phone_display' => '',
-    'whatsapp' => '',
-    'city' => '',
-    'photo' => '',
+    'email' => 'salehahmedjr@gmail.com',
+    'phone_display' => '06 87 44 45 53',
+    'whatsapp' => '31687444553',
+    'city' => 'Veghel',
+    'photo' => 'saleh',
+    'region' => 'regio Eindhoven',
+    'languages' => ['Nederlands', 'Engels', 'Arabisch'],
     'response_time' => 'binnen twee werkdagen',
     'whatsapp_text' => 'Hoi Saleh, ik heb een vraag over een website voor mijn zaak.',
 

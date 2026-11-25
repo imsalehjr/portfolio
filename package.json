@@ -8,7 +8,8 @@
   "scripts": {
     "typecheck": "tsc",
     "build:images": "node scripts/build-images.mjs",
-    "build": "tsc && node scripts/build.mjs"
+    "build": "tsc && node scripts/build.mjs",
+    "build:photo": "node scripts/build-photo.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

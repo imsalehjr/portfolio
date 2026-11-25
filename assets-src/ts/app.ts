@@ -229,15 +229,31 @@ function initTheme(): void {
   };
 
   button.hidden = false;
-  button.addEventListener('click', () => {
-    const next = current() === 'dark' ? 'light' : 'dark';
+  const apply = (next: 'dark' | 'light'): void => {
     root.dataset.theme = next;
     try {
       localStorage.setItem('theme', next);
     } catch {
-      return sync();
+      root.dataset.theme = next;
     }
     sync();
+  };
+
+  button.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (!doc.startViewTransition || reducedMotion.matches) {
+      apply(next);
+      return;
+    }
+    const rect = button.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    root.style.setProperty('--reveal-x', `${x}px`);
+    root.style.setProperty('--reveal-y', `${y}px`);
+    root.style.setProperty('--reveal-r', `${r}px`);
+    doc.startViewTransition(() => apply(next));
   });
   system.addEventListener('change', sync);
   sync();

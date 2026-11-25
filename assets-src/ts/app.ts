@@ -1,0 +1,215 @@
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function initStage(): void {
+  const stage = document.querySelector<HTMLElement>('[data-stage]');
+  const swap = document.querySelector<HTMLElement>('[data-swap]');
+  if (!stage) return;
+
+  const items = Array.from(stage.querySelectorAll<HTMLElement>('.stage-item'));
+  const tabs = Array.from(stage.querySelectorAll<HTMLButtonElement>('[data-show]'));
+  const pauseBtn = stage.querySelector<HTMLButtonElement>('[data-pause]');
+  if (items.length < 2 || tabs.length !== items.length) return;
+
+  let index = 0;
+  let timer: number | undefined;
+  let stopped = reducedMotion.matches;
+  let inView = true;
+  let hovering = false;
+
+  const show = (next: number): void => {
+    index = (next + items.length) % items.length;
+    items.forEach((item, i) => {
+      const active = i === index;
+      item.classList.toggle('is-active', active);
+      if (active) item.removeAttribute('aria-hidden');
+      else item.setAttribute('aria-hidden', 'true');
+    });
+    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)));
+    if (swap) {
+      swap.textContent = items[index].dataset.type ?? '';
+      swap.classList.remove('is-changing');
+      void swap.offsetWidth;
+      swap.classList.add('is-changing');
+    }
+  };
+
+  const tick = (): void => {
+    if (!stopped && inView && !hovering && !document.hidden) show(index + 1);
+  };
+
+  const start = (): void => {
+    window.clearInterval(timer);
+    if (!stopped) timer = window.setInterval(tick, 4200);
+  };
+
+  const setStopped = (value: boolean): void => {
+    stopped = value;
+    if (pauseBtn) {
+      pauseBtn.setAttribute('aria-label', stopped ? 'Automatisch wisselen starten' : 'Wisselen pauzeren');
+      const use = pauseBtn.querySelector('use');
+      use?.setAttribute('href', stopped ? '#i-play' : '#i-pause');
+    }
+    start();
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      show(i);
+      setStopped(true);
+    });
+  });
+
+  if (pauseBtn && !reducedMotion.matches) {
+    pauseBtn.hidden = false;
+    pauseBtn.addEventListener('click', () => setStopped(!stopped));
+  }
+
+  stage.addEventListener('pointerenter', () => { hovering = true; });
+  stage.addEventListener('pointerleave', () => { hovering = false; });
+  stage.addEventListener('focusin', () => { hovering = true; });
+  stage.addEventListener('focusout', () => { hovering = false; });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      inView = entries[0].isIntersecting;
+    }).observe(stage);
+  }
+
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+      setStopped(true);
+      if (pauseBtn) pauseBtn.hidden = true;
+    }
+  });
+
+  setStopped(stopped);
+}
+
+function initStickyCta(): void {
+  const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  if (!bar || !('IntersectionObserver' in window)) return;
+
+  const watched = Array.from(document.querySelectorAll<HTMLElement>('.hero-actions, #contact, .page-actions'));
+  const visible = new Set<Element>();
+
+  const update = (): void => {
+    const hide = visible.size > 0;
+    bar.classList.toggle('is-hidden', hide);
+    document.documentElement.classList.toggle('cta-hidden', hide);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    });
+    update();
+  }, { rootMargin: '0px 0px -10% 0px' });
+
+  watched.forEach((el) => observer.observe(el));
+}
+
+function initHeader(): void {
+  const update = (): void => {
+    document.body.classList.toggle('is-scrolled', window.scrollY > 8);
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+}
+
+const messages: Record<string, string> = {
+  name: 'Vul je naam in.',
+  contact: 'Vul je e-mailadres of telefoonnummer in, zodat ik je kan bereiken.',
+  contactInvalid: 'Dit lijkt geen geldig e-mailadres of telefoonnummer. Controleer het even.',
+  message: 'Vertel in een paar woorden waar je hulp bij zoekt (minimaal 10 tekens).',
+};
+
+function isContactValid(value: string): boolean {
+  const v = value.trim();
+  if (v.includes('@')) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) && v.length <= 254;
+  const digits = v.replace(/[\s\-().]/g, '');
+  return /^(\+|00)[1-9]\d{7,14}$/.test(digits) || /^0[1-9]\d{8}$/.test(digits);
+}
+
+function initForm(): void {
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (!form) return;
+
+  const summary = form.querySelector<HTMLElement>('[data-error-summary]');
+  if (summary) summary.focus();
+
+  const fieldError = (input: HTMLInputElement | HTMLTextAreaElement, text: string | null): void => {
+    const id = `${input.id === 'contact-way' ? 'contact' : input.name}-error`;
+    let el = document.getElementById(id);
+    const hint = input.id === 'message' ? 'message-hint' : '';
+    if (text) {
+      if (!el) {
+        el = document.createElement('p');
+        el.className = 'field-error';
+        el.id = id;
+        input.closest('.field')?.appendChild(el);
+      }
+      el.textContent = text;
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', [hint, id].filter(Boolean).join(' '));
+    } else {
+      el?.remove();
+      input.removeAttribute('aria-invalid');
+      if (hint) input.setAttribute('aria-describedby', hint);
+      else input.removeAttribute('aria-describedby');
+    }
+  };
+
+  const check = (input: HTMLInputElement | HTMLTextAreaElement): string | null => {
+    const value = input.value.trim();
+    if (input.name === 'name') return value.length < 2 ? messages.name : null;
+    if (input.name === 'contact') {
+      if (value === '') return messages.contact;
+      return isContactValid(value) ? null : messages.contactInvalid;
+    }
+    if (input.name === 'message') return value.length < 10 ? messages.message : null;
+    return null;
+  };
+
+  const inputs = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]'));
+
+  inputs.forEach((input) => {
+    input.addEventListener('blur', () => {
+      if (input.value.trim() !== '' || input.hasAttribute('aria-invalid')) fieldError(input, check(input));
+    });
+    input.addEventListener('input', () => {
+      if (input.hasAttribute('aria-invalid')) fieldError(input, check(input));
+    });
+  });
+
+  form.addEventListener('submit', (event) => {
+    let first: HTMLInputElement | HTMLTextAreaElement | null = null;
+    inputs.forEach((input) => {
+      const error = check(input);
+      fieldError(input, error);
+      if (error && !first) first = input;
+    });
+    if (first) {
+      event.preventDefault();
+      (first as HTMLElement).focus();
+      return;
+    }
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) {
+      if (form.dataset.sending === '1') {
+        event.preventDefault();
+        return;
+      }
+      form.dataset.sending = '1';
+      button.setAttribute('aria-disabled', 'true');
+      button.textContent = 'Bezig met versturen…';
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initHeader();
+  initStage();
+  initStickyCta();
+  initForm();
+});

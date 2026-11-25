@@ -1,0 +1,23 @@
+{
+  "name": "saleh-ahmed-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio website of Saleh Ahmed",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "build:images": "node scripts/build-images.mjs",
+    "build": "tsc && node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/geist": "^5.3.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.63.0",
+    "sharp": "^0.35.5",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}

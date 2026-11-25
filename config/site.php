@@ -1,0 +1,75 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'name' => 'Saleh Ahmed',
+    'role' => 'Websites voor lokale ondernemers',
+    'email' => 'hallo@salehahmed.nl',
+    'phone_display' => '',
+    'whatsapp' => '',
+    'city' => '',
+    'photo' => '',
+    'response_time' => 'binnen twee werkdagen',
+    'whatsapp_text' => 'Hoi Saleh, ik heb een vraag over een website voor mijn zaak.',
+
+    'projects' => [
+        [
+            'slug' => 'vonk',
+            'name' => 'Vonk Barbershop',
+            'tab' => 'Kapper',
+            'type' => 'kapsalon',
+            'pitch' => 'Een barbershop waar klanten zelf een afspraak inplannen, ook als de zaak dicht is.',
+            'benefits' => [
+                'Klanten boeken 24/7 online bij hun favoriete kapper',
+                'Nooit meer dubbele afspraken in de agenda',
+                'Klanten verzetten of annuleren zelf via een link in de mail',
+            ],
+            'suited' => 'kappers, barbiers, nagelsalons en schoonheidssalons',
+            'demo_url' => '',
+            'desktop' => 'vonk-desktop',
+            'mobile' => 'vonk-booking-mobile',
+            'hero' => 'vonk-mobile',
+            'alt_desktop' => 'Homepage van Vonk Barbershop op een computer, met de knop om een afspraak te maken',
+            'alt_mobile' => 'Afspraak maken bij Vonk Barbershop op een telefoon: kies eerst een behandeling',
+        ],
+        [
+            'slug' => 'stevig',
+            'name' => 'Stevig Klus & Renovatie',
+            'tab' => 'Klusbedrijf',
+            'type' => 'klusbedrijf',
+            'pitch' => 'Een klusbedrijf dat via de website complete offerteaanvragen binnenkrijgt, met foto’s erbij.',
+            'benefits' => [
+                'Klanten vragen een offerte aan en sturen direct foto’s mee',
+                'Voor-en-na-foto’s laten zien wat je kunt',
+                'Alle aanvragen overzichtelijk op één plek, met status',
+            ],
+            'suited' => 'klusbedrijven, schilders, loodgieters en hoveniers',
+            'demo_url' => '',
+            'desktop' => 'stevig-desktop',
+            'mobile' => 'stevig-quote-mobile',
+            'hero' => 'stevig-mobile',
+            'alt_desktop' => 'Homepage van Stevig Klus & Renovatie op een computer, met een voor-en-na-foto van een badkamer',
+            'alt_mobile' => 'Offerte aanvragen bij Stevig Klus & Renovatie op een telefoon: kies het soort klus',
+        ],
+        [
+            'slug' => 'rijdwerk',
+            'name' => 'Rijdwerk Occasions',
+            'tab' => 'Autobedrijf',
+            'type' => 'autobedrijf',
+            'pitch' => 'Een autobedrijf met een eigen online showroom die de verkoper zelf bijhoudt.',
+            'benefits' => [
+                'Bezoekers zoeken en filteren snel in het hele aanbod',
+                'Een auto toevoegen gaat vanzelf: kenteken invullen is genoeg',
+                'Proefrit en vragen komen direct bij de verkoper binnen',
+            ],
+            'suited' => 'autobedrijven, garages, fietsenwinkels en verhuurbedrijven',
+            'demo_url' => '',
+            'desktop' => 'rijdwerk-desktop',
+            'mobile' => 'rijdwerk-catalog-mobile',
+            'hero' => 'rijdwerk-mobile',
+            'alt_desktop' => 'Homepage van Rijdwerk Occasions op een computer, met een zoekfilter voor occasions',
+            'alt_mobile' => 'Het aanbod van Rijdwerk Occasions op een telefoon, met een auto en de prijs',
+        ],
+    ],
+];

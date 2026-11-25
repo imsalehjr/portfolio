@@ -1,0 +1,8 @@
+.env
+/node_modules/
+/storage/mail/*
+/storage/ratelimit/*
+!/storage/**/.gitkeep
+/docs/audit/
+.DS_Store
+Thumbs.db

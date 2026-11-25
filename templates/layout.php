@@ -82,7 +82,7 @@ $switchPath = in_array($page, ['home', 'privacy'], true) ? $path : '';
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="<?= e($home !== '' ? $home : '#top') ?>">
-      <span class="brand-mark" aria-hidden="true">SA</span>
+      <img class="brand-logo" src="<?= e(url('assets/img/logo.svg')) ?>" alt="" width="40" height="40">
       <span class="brand-name">Saleh Ahmed</span>
     </a>
     <nav class="site-nav" aria-label="<?= e(t('nav.main')) ?>">

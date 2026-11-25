@@ -12,7 +12,7 @@ await sharp(png).jpeg({ quality: 86, mozjpeg: true }).toFile('public/assets/img/
 await browser.close();
 
 const svg = await sharp('public/favicon.svg', { density: 600 });
-await svg.clone().resize(180, 180, { fit: 'contain', background: '#f6f5f9' }).flatten({ background: '#f6f5f9' }).png().toFile('public/apple-touch-icon.png');
+await sharp('assets-src/logo/logo-whatsapp.svg', { density: 300 }).resize(180, 180).png().toFile('public/apple-touch-icon.png');
 const ico32 = await svg.clone().resize(32, 32).png().toBuffer();
 const header = Buffer.alloc(22);
 header.writeUInt16LE(0, 0);

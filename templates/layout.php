@@ -71,7 +71,7 @@ $home = $isHome ? '' : url('');
 <a class="skip-link" href="#main">Direct naar de inhoud</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="<?= e($home !== '' ? $home : '#top') ?>" aria-label="Saleh Ahmed, naar het begin">
+    <a class="brand" href="<?= e($home !== '' ? $home : '#top') ?>">
       <span class="brand-mark" aria-hidden="true">SA</span>
       <span class="brand-name">Saleh Ahmed</span>
     </a>
@@ -120,12 +120,12 @@ if ($isHome) {
   </div>
 </footer>
 <?php if ($page !== 'thanks'): ?>
-<div class="sticky-cta" data-sticky-cta>
+<aside class="sticky-cta" data-sticky-cta aria-label="Snel contact">
   <a class="btn btn-primary" href="<?= e($home) ?>#contact">Vraag een gratis voorstel aan</a>
 <?php if ($site['whatsapp'] !== ''): ?>
   <a class="btn btn-icon btn-whatsapp" href="<?= e(whatsapp_url($site)) ?>" rel="noopener" aria-label="Stuur me een WhatsApp-bericht"><svg aria-hidden="true" class="icon"><use href="#i-whatsapp"></use></svg></a>
 <?php endif; ?>
-</div>
+</aside>
 <?php endif; ?>
 </body>
 </html>

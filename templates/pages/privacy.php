@@ -2,7 +2,7 @@
   <div class="wrap narrow">
     <h1 id="page-title">Privacyverklaring</h1>
     <p class="lead">Ik ga zorgvuldig om met je gegevens. Hier lees je welke gegevens ik verwerk via deze website, waarom, en wat je rechten zijn.</p>
-    <p class="updated">Laatst bijgewerkt: <?= e(date('j-n-Y', (int) filemtime(__FILE__))) ?></p>
+    <p class="updated">Laatst bijgewerkt: 25 november 2026</p>
 
     <h2>Wie ben ik?</h2>
     <p>Deze website is van Saleh Ahmed. Ik ben verantwoordelijk voor de verwerking van je persoonsgegevens zoals beschreven in deze verklaring. Je bereikt me via <a href="mailto:<?= e($site['email']) ?>"><?= e($site['email']) ?></a>.</p>

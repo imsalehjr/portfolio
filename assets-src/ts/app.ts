@@ -136,7 +136,7 @@ function initForm(): void {
   if (!form) return;
 
   const summary = form.querySelector<HTMLElement>('[data-error-summary]');
-  if (summary) summary.focus();
+  if (summary) window.addEventListener('load', () => summary.focus({ preventScroll: true }));
 
   const fieldError = (input: HTMLInputElement | HTMLTextAreaElement, text: string | null): void => {
     const id = `${input.id === 'contact-way' ? 'contact' : input.name}-error`;
@@ -174,7 +174,9 @@ function initForm(): void {
   const inputs = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]'));
 
   inputs.forEach((input) => {
-    input.addEventListener('blur', () => {
+    input.addEventListener('blur', (event) => {
+      const next = (event as FocusEvent).relatedTarget as HTMLElement | null;
+      if (next && next.matches('button[type="submit"]')) return;
       if (input.value.trim() !== '' || input.hasAttribute('aria-invalid')) fieldError(input, check(input));
     });
     input.addEventListener('input', () => {

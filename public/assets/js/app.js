@@ -123,7 +123,7 @@
     const form = document.querySelector("[data-contact-form]");
     if (!form) return;
     const summary = form.querySelector("[data-error-summary]");
-    if (summary) summary.focus();
+    if (summary) window.addEventListener("load", () => summary.focus({ preventScroll: true }));
     const fieldError = (input, text) => {
       const id = `${input.id === "contact-way" ? "contact" : input.name}-error`;
       let el = document.getElementById(id);
@@ -157,7 +157,9 @@
     };
     const inputs = Array.from(form.querySelectorAll("input[required], textarea[required]"));
     inputs.forEach((input) => {
-      input.addEventListener("blur", () => {
+      input.addEventListener("blur", (event) => {
+        const next = event.relatedTarget;
+        if (next && next.matches('button[type="submit"]')) return;
         if (input.value.trim() !== "" || input.hasAttribute("aria-invalid")) fieldError(input, check(input));
       });
       input.addEventListener("input", () => {

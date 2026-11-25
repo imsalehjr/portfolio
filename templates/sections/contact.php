@@ -19,9 +19,9 @@ $error = static fn (string $f): string => isset($errors[$f]) ? '<p class="field-
 
     <form class="contact-form" action="<?= e(url('contact.php')) ?>" method="post" novalidate data-contact-form>
 <?php if ($notice): ?>
-      <div class="form-notice" role="alert"><?= e($notice) ?></div>
+      <div class="form-notice" id="form-status" role="alert" tabindex="-1" data-error-summary><?= e($notice) ?></div>
 <?php elseif ($errors !== []): ?>
-      <div class="form-notice" role="alert" tabindex="-1" data-error-summary>Je bericht is nog niet verstuurd. Controleer de velden hieronder.</div>
+      <div class="form-notice" id="form-status" role="alert" tabindex="-1" data-error-summary>Je bericht is nog niet verstuurd. Controleer de velden hieronder.</div>
 <?php endif; ?>
       <?= Csrf::field() ?>
       <?= TimeTrap::field() ?>

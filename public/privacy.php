@@ -6,7 +6,7 @@ require dirname(__DIR__) . '/src/bootstrap.php';
 
 view('layout', [
     'page' => 'privacy',
-    'title' => 'Privacyverklaring | Saleh Ahmed',
-    'description' => 'Wat er gebeurt met de gegevens die je via deze website verstuurt.',
+    'title' => t('meta.privacy_title'),
+    'description' => t('meta.privacy_description'),
     'canonical' => 'privacy',
 ]);

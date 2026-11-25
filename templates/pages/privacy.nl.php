@@ -2,7 +2,7 @@
   <div class="wrap narrow">
     <h1 id="page-title">Privacyverklaring</h1>
     <p class="lead">Ik ga zorgvuldig om met je gegevens. Hier lees je welke gegevens ik verwerk via deze website, waarom, en wat je rechten zijn.</p>
-    <p class="updated">Laatst bijgewerkt: 25 november 2026</p>
+    <p class="updated">Laatst bijgewerkt: 26 november 2026</p>
 
     <h2>Wie ben ik?</h2>
     <p>Deze website is van Saleh Ahmed. Ik ben verantwoordelijk voor de verwerking van je persoonsgegevens zoals beschreven in deze verklaring. Je bereikt me via <a href="mailto:<?= e($site['email']) ?>"><?= e($site['email']) ?></a>.</p>
@@ -24,7 +24,7 @@
     <p>Komt er geen samenwerking uit je aanvraag, dan verwijder ik je bericht uiterlijk 12 maanden na ons laatste contact. Werken we samen, dan bewaar ik gegevens die nodig zijn voor de administratie zo lang als de wet voorschrijft (voor facturen is dat 7 jaar).</p>
 
     <h2>Cookies en statistieken</h2>
-    <p>Deze website gebruikt één functionele cookie. Die zorgt ervoor dat het contactformulier veilig werkt (bescherming tegen misbruik) en verdwijnt als je je browser sluit. Er zijn geen tracking-, advertentie- of analysecookies. Daarom zie je ook geen cookiemelding.</p>
+    <p>Deze website gebruikt één functionele cookie. Die zorgt ervoor dat het contactformulier veilig werkt (bescherming tegen misbruik) en verdwijnt als je je browser sluit. Kies je zelf voor de lichte of donkere modus, dan onthoudt je browser die keuze op je eigen apparaat. Die keuze wordt niet naar mij verstuurd. Er zijn geen tracking-, advertentie- of analysecookies. Daarom zie je ook geen cookiemelding.</p>
 
     <h2>Wie heeft er nog meer toegang?</h2>
     <p>De website en e-mail staan bij een hostingbedrijf. Dat bedrijf verwerkt de gegevens alleen in mijn opdracht en mag ze niet voor iets anders gebruiken. Links naar WhatsApp of naar de demoprojecten openen een andere website. Daar geldt de privacyverklaring van die website.</p>

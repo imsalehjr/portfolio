@@ -401,6 +401,75 @@ main:focus {
   gap: 0.6rem;
 }
 
+.lang-toggle {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 5.25rem;
+  height: 2.75rem;
+  padding: 0.25rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease);
+}
+
+.lang-toggle:hover {
+  border-color: var(--purple);
+  color: var(--ink-soft);
+}
+
+.lang-thumb {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 0.25rem;
+  width: calc(50% - 0.25rem);
+  border-radius: 999px;
+  background: var(--ink);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lang-toggle.is-en .lang-thumb {
+  transform: translateX(100%);
+}
+
+.lang-opt {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  transition: color 0.3s var(--ease);
+}
+
+.lang-toggle.is-nl .lang-opt[data-opt="nl"],
+.lang-toggle.is-en .lang-opt[data-opt="en"] {
+  color: var(--on-ink);
+}
+
+.lang-toggle.is-switching.is-nl .lang-thumb {
+  transform: translateX(100%);
+}
+
+.lang-toggle.is-switching.is-en .lang-thumb {
+  transform: none;
+}
+
+.lang-toggle.is-switching.is-nl .lang-opt[data-opt="nl"],
+.lang-toggle.is-switching.is-en .lang-opt[data-opt="en"] {
+  color: var(--ink-soft);
+}
+
+.lang-toggle.is-switching.is-nl .lang-opt[data-opt="en"],
+.lang-toggle.is-switching.is-en .lang-opt[data-opt="nl"] {
+  color: var(--on-ink);
+}
+
 .theme-toggle {
   display: inline-grid;
   place-items: center;
@@ -1147,6 +1216,55 @@ main:focus {
   background: var(--pink);
 }
 
+.about-photos {
+  position: relative;
+  width: min(100%, 26rem);
+  padding: 1.5rem 3.5rem 4.5rem 1rem;
+  justify-self: center;
+}
+
+.about-photos .about-photo {
+  width: 100%;
+}
+
+.polaroid {
+  position: absolute;
+  margin: 0;
+  padding: 0.45rem 0.45rem 0.4rem;
+  border-radius: 0.9rem;
+  background: var(--surface);
+  box-shadow: 0 18px 36px -18px rgb(22 19 29 / 0.55);
+  border: 1px solid var(--line);
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 0.6rem;
+}
+
+.polaroid figcaption {
+  padding-top: 0.3rem;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.polaroid-style {
+  right: 0;
+  bottom: 0;
+  width: 42%;
+  rotate: 7deg;
+}
+
+.polaroid-perfume {
+  left: -0.75rem;
+  top: 0;
+  width: 33%;
+  rotate: -9deg;
+}
+
 .photo-initials {
   display: grid;
   place-items: center;
@@ -1535,8 +1653,12 @@ main:focus {
     font-size: 0.9rem;
   }
 
-  .about-photo {
-    width: min(100%, 18rem);
+  .about-photos {
+    padding: 1.25rem 2.5rem 4rem 1.75rem;
+  }
+
+  .polaroid-perfume {
+    left: 0;
   }
 
   .hero-actions .btn {
@@ -1680,6 +1802,10 @@ main:focus {
     scroll-behavior: smooth;
   }
 
+  @view-transition {
+    navigation: auto;
+  }
+
   .hero-line,
   .hero-lead,
   .hero-actions,
@@ -1741,6 +1867,33 @@ main:focus {
 
   .btn:hover {
     transform: translateY(-2px);
+  }
+
+
+  .lang-toggle {
+    transition: border-color 0.2s var(--ease), transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .lang-toggle:hover {
+    transform: scale(1.06);
+  }
+
+  .lang-toggle.is-nl:not(.is-switching):hover .lang-thumb {
+    transform: translateX(0.3rem);
+  }
+
+  .lang-toggle.is-en:not(.is-switching):hover .lang-thumb {
+    transform: translateX(calc(100% - 0.3rem));
+  }
+
+  .polaroid {
+    transition: rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .polaroid:hover {
+    rotate: 0deg;
+    transform: scale(1.08);
+    z-index: 2;
   }
 
   .hello img {

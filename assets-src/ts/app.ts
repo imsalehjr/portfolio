@@ -45,7 +45,7 @@ function initStage(): void {
   const setStopped = (value: boolean): void => {
     stopped = value;
     if (pauseBtn) {
-      pauseBtn.setAttribute('aria-label', stopped ? 'Automatisch wisselen starten' : 'Wisselen pauzeren');
+      pauseBtn.setAttribute('aria-label', (stopped ? pauseBtn.dataset.labelPlay : pauseBtn.dataset.labelPause) ?? '');
       const use = pauseBtn.querySelector('use');
       use?.setAttribute('href', stopped ? '#i-play' : '#i-pause');
     }
@@ -117,13 +117,6 @@ function initHeader(): void {
   window.addEventListener('scroll', update, { passive: true });
 }
 
-const messages: Record<string, string> = {
-  name: 'Vul je naam in.',
-  contact: 'Vul je e-mailadres of telefoonnummer in, zodat ik je kan bereiken.',
-  contactInvalid: 'Dit lijkt geen geldig e-mailadres of telefoonnummer. Controleer het even.',
-  message: 'Vertel in een paar woorden waar je hulp bij zoekt (minimaal 10 tekens).',
-};
-
 function isContactValid(value: string): boolean {
   const v = value.trim();
   if (v.includes('@')) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) && v.length <= 254;
@@ -134,6 +127,12 @@ function isContactValid(value: string): boolean {
 function initForm(): void {
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   if (!form) return;
+  const messages = {
+    name: form.dataset.msgName ?? '',
+    contact: form.dataset.msgContact ?? '',
+    contactInvalid: form.dataset.msgContactInvalid ?? '',
+    message: form.dataset.msgMessage ?? '',
+  };
 
   const summary = form.querySelector<HTMLElement>('[data-error-summary]');
   if (summary) window.addEventListener('load', () => summary.focus({ preventScroll: true }));
@@ -204,7 +203,7 @@ function initForm(): void {
       }
       form.dataset.sending = '1';
       button.setAttribute('aria-disabled', 'true');
-      button.textContent = 'Bezig met versturen…';
+      button.textContent = form.dataset.msgSending ?? '';
     }
   });
 }
@@ -259,8 +258,23 @@ function initTheme(): void {
   sync();
 }
 
+function initLangToggle(): void {
+  const link = document.querySelector<HTMLAnchorElement>('[data-lang-toggle]');
+  if (!link) return;
+  link.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0 || reducedMotion.matches) return;
+    event.preventDefault();
+    link.classList.add('is-switching');
+    window.setTimeout(() => {
+      window.location.href = link.href;
+    }, 320);
+  });
+  window.addEventListener('pageshow', () => link.classList.remove('is-switching'));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  initLangToggle();
   initHeader();
   initStage();
   initStickyCta();

@@ -6,6 +6,7 @@ define('BASE_PATH', dirname(__DIR__));
 
 require BASE_PATH . '/src/Env.php';
 require BASE_PATH . '/src/helpers.php';
+require BASE_PATH . '/src/Lang.php';
 require BASE_PATH . '/src/Csrf.php';
 require BASE_PATH . '/src/TimeTrap.php';
 require BASE_PATH . '/src/RateLimiter.php';
@@ -52,3 +53,5 @@ ini_set('session.use_strict_mode', '1');
 ini_set('session.use_only_cookies', '1');
 
 $site = require BASE_PATH . '/config/site.php';
+
+Lang::set(Lang::detect());

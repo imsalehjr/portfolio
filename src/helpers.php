@@ -18,6 +18,34 @@ function url(string $path = ''): string
     return base_path_url() . '/' . ltrim($path, '/');
 }
 
+function t(string $key, array $vars = []): string
+{
+    $value = Lang::get($key);
+    $text = is_string($value) ? $value : $key;
+    foreach ($vars as $name => $replacement) {
+        $text = str_replace('{' . $name . '}', (string) $replacement, $text);
+    }
+    return $text;
+}
+
+function tl(string $key): array
+{
+    $value = Lang::get($key);
+    return is_array($value) ? $value : [];
+}
+
+function lang_path(string $path = '', ?string $lang = null): string
+{
+    $lang ??= Lang::code();
+    $path = ltrim($path, '/');
+    return $lang === 'en' ? 'en' . ($path === '' || $path[0] === '#' ? '/' . $path : '/' . $path) : $path;
+}
+
+function lurl(string $path = '', ?string $lang = null): string
+{
+    return url(lang_path($path, $lang));
+}
+
 function absolute_url(string $path = ''): string
 {
     return rtrim((string) Env::get('APP_URL', ''), '/') . '/' . ltrim($path, '/');
@@ -53,7 +81,7 @@ function view(string $template, array $data = []): void
 
 function redirect(string $path): never
 {
-    header('Location: ' . url($path), true, 303);
+    header('Location: ' . lurl($path), true, 303);
     exit;
 }
 
@@ -71,7 +99,7 @@ function flash(string $key, mixed $value = null): mixed
 
 function whatsapp_url(array $site): string
 {
-    return 'https://wa.me/' . rawurlencode($site['whatsapp']) . '?text=' . rawurlencode($site['whatsapp_text']);
+    return 'https://wa.me/' . rawurlencode($site['whatsapp']) . '?text=' . rawurlencode(t('contact.whatsapp_text'));
 }
 
 function picture(string $name, string $alt, array $widths, string $sizes, bool $eager = false, string $class = ''): string

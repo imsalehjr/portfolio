@@ -8,8 +8,8 @@ http_response_code(404);
 
 view('layout', [
     'page' => 'notfound',
-    'title' => 'Pagina niet gevonden | Saleh Ahmed',
-    'description' => 'Deze pagina bestaat niet (meer).',
+    'title' => t('meta.notfound_title'),
+    'description' => t('meta.notfound_description'),
     'canonical' => '',
     'noindex' => true,
 ]);

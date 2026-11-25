@@ -8,8 +8,8 @@ start_session();
 
 view('layout', [
     'page' => 'home',
-    'title' => 'Saleh Ahmed | Websites voor kappers, klusbedrijven en autobedrijven',
-    'description' => 'Ik bouw snelle, veilige websites voor lokale ondernemers. Met online afspraken, offerteformulieren en een eenvoudig beheerpaneel. Vraag een gratis voorstel aan.',
+    'title' => t('meta.home_title'),
+    'description' => t('meta.home_description'),
     'canonical' => '',
     'errors' => flash('contact_errors') ?? [],
     'old' => flash('contact_old') ?? [],

@@ -25,25 +25,25 @@ final class ContactForm
         $len = static fn (string $v): int => mb_strlen($v, 'UTF-8');
 
         if ($len($data['name']) < 2) {
-            $errors['name'] = 'Vul je naam in.';
+            $errors['name'] = 'name_required';
         } elseif ($len($data['name']) > 80) {
-            $errors['name'] = 'Je naam mag maximaal 80 tekens zijn.';
+            $errors['name'] = 'name_long';
         }
 
         if ($len($data['business']) > 100) {
-            $errors['business'] = 'De naam van je bedrijf mag maximaal 100 tekens zijn.';
+            $errors['business'] = 'business_long';
         }
 
         if ($data['contact'] === '') {
-            $errors['contact'] = 'Vul je e-mailadres of telefoonnummer in, zodat ik je kan bereiken.';
+            $errors['contact'] = 'contact_required';
         } elseif (self::contactType($data['contact']) === null) {
-            $errors['contact'] = 'Dit lijkt geen geldig e-mailadres of telefoonnummer. Controleer het even.';
+            $errors['contact'] = 'contact_invalid';
         }
 
         if ($len($data['message']) < 10) {
-            $errors['message'] = 'Vertel in een paar woorden waar je hulp bij zoekt (minimaal 10 tekens).';
+            $errors['message'] = 'message_short';
         } elseif ($len($data['message']) > 2000) {
-            $errors['message'] = 'Je bericht mag maximaal 2000 tekens zijn.';
+            $errors['message'] = 'message_long';
         }
 
         return $errors;

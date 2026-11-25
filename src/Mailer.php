@@ -16,6 +16,7 @@ final class Mailer
             'Bedrijf: ' . ($data['business'] !== '' ? $data['business'] : '-'),
             ($isEmail ? 'E-mail: ' : 'Telefoon: ') . $data['contact'],
             'Verstuurd: ' . date('d-m-Y H:i'),
+            'Taal van de site: ' . strtoupper(Lang::code()),
             '',
             $data['message'],
         ];

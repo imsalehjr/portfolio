@@ -1,11 +1,14 @@
 <?php
 $noindex = $noindex ?? false;
-$canonicalUrl = absolute_url($canonical ?? '');
+$path = $canonical ?? '';
+$canonicalUrl = absolute_url(lang_path($path));
 $isHome = $page === 'home';
-$home = $isHome ? '' : url('');
+$home = $isHome ? '' : lurl('');
+$other = Lang::other();
+$switchPath = in_array($page, ['home', 'privacy'], true) ? $path : '';
 ?>
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="<?= e(Lang::code()) ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,10 +18,13 @@ $home = $isHome ? '' : url('');
 <meta name="robots" content="noindex">
 <?php else: ?>
 <link rel="canonical" href="<?= e($canonicalUrl) ?>">
+<link rel="alternate" hreflang="nl" href="<?= e(absolute_url(lang_path($path, 'nl'))) ?>">
+<link rel="alternate" hreflang="en" href="<?= e(absolute_url(lang_path($path, 'en'))) ?>">
+<link rel="alternate" hreflang="x-default" href="<?= e(absolute_url(lang_path($path, 'nl'))) ?>">
 <?php endif; ?>
 <meta name="theme-color" content="#f6f5f9" data-theme-color>
 <meta property="og:type" content="website">
-<meta property="og:locale" content="nl_NL">
+<meta property="og:locale" content="<?= e(t('locale')) ?>">
 <meta property="og:site_name" content="Saleh Ahmed">
 <meta property="og:title" content="<?= e($title) ?>">
 <meta property="og:description" content="<?= e($description) ?>">
@@ -26,7 +32,7 @@ $home = $isHome ? '' : url('');
 <meta property="og:image" content="<?= e(absolute_url('assets/img/og.jpg')) ?>">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Saleh Ahmed: websites voor lokale ondernemers">
+<meta property="og:image:alt" content="<?= e(t('meta.og_alt')) ?>">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="<?= e(url('favicon.svg')) ?>" type="image/svg+xml">
 <link rel="icon" href="<?= e(url('favicon.ico')) ?>" sizes="32x32">
@@ -44,8 +50,8 @@ $home = $isHome ? '' : url('');
             '@type' => 'Person',
             '@id' => absolute_url('#saleh'),
             'name' => $site['name'],
-            'jobTitle' => 'Webdeveloper',
-            'url' => absolute_url(),
+            'jobTitle' => t('meta.job'),
+            'url' => absolute_url(lang_path('')),
             'email' => 'mailto:' . $site['email'],
             'affiliation' => ['@type' => 'CollegeOrUniversity', 'name' => 'Fontys Hogescholen'],
             'knowsAbout' => ['Webdevelopment', 'PHP', 'Websites voor ondernemers'],
@@ -62,7 +68,7 @@ $home = $isHome ? '' : url('');
             'telephone' => $site['whatsapp'] !== '' ? '+' . $site['whatsapp'] : null,
             'image' => absolute_url('assets/img/og.jpg'),
             'founder' => ['@id' => absolute_url('#saleh')],
-            'areaServed' => ['@type' => 'Country', 'name' => 'Nederland'],
+            'areaServed' => ['@type' => 'Country', 'name' => t('meta.country')],
             'knowsLanguage' => ['nl', 'en', 'ar'],
             'address' => ['@type' => 'PostalAddress', 'addressLocality' => $site['city'], 'addressRegion' => 'Noord-Brabant', 'addressCountry' => 'NL'],
         ]),
@@ -72,28 +78,34 @@ $home = $isHome ? '' : url('');
 </head>
 <body class="page-<?= e($page) ?>">
 <?php view('icons'); ?>
-<a class="skip-link" href="#main">Direct naar de inhoud</a>
+<a class="skip-link" href="#main"><?= e(t('nav.skip')) ?></a>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="<?= e($home !== '' ? $home : '#top') ?>">
       <span class="brand-mark" aria-hidden="true">SA</span>
       <span class="brand-name">Saleh Ahmed</span>
     </a>
-    <nav class="site-nav" aria-label="Hoofdmenu">
+    <nav class="site-nav" aria-label="<?= e(t('nav.main')) ?>">
       <ul>
-        <li><a href="<?= e($home) ?>#werk">Werk</a></li>
-        <li><a href="<?= e($home) ?>#diensten">Diensten</a></li>
-        <li><a href="<?= e($home) ?>#werkwijze">Werkwijze</a></li>
-        <li><a href="<?= e($home) ?>#over">Over mij</a></li>
+        <li><a href="<?= e($home) ?>#werk"><?= e(t('nav.work')) ?></a></li>
+        <li><a href="<?= e($home) ?>#diensten"><?= e(t('nav.services')) ?></a></li>
+        <li><a href="<?= e($home) ?>#werkwijze"><?= e(t('nav.process')) ?></a></li>
+        <li><a href="<?= e($home) ?>#over"><?= e(t('nav.about')) ?></a></li>
       </ul>
     </nav>
     <div class="header-actions">
+      <a class="lang-toggle is-<?= e(Lang::code()) ?>" href="<?= e(lurl($switchPath, $other)) ?>" hreflang="<?= e($other) ?>" lang="<?= e($other) ?>" data-lang-toggle>
+        <span class="lang-thumb" aria-hidden="true"></span>
+        <span class="lang-opt" data-opt="nl" aria-hidden="true">NL</span>
+        <span class="lang-opt" data-opt="en" aria-hidden="true">EN</span>
+        <span class="sr-only"><?= e(t('nav.switch_label')) ?></span>
+      </a>
       <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" hidden>
         <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
         <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
-        <span class="sr-only">Donkere modus</span>
+        <span class="sr-only"><?= e(t('nav.dark')) ?></span>
       </button>
-      <a class="btn btn-small btn-primary header-cta" href="<?= e($home) ?>#contact">Contact</a>
+      <a class="btn btn-small btn-primary header-cta" href="<?= e($home) ?>#contact"><?= e(t('nav.contact')) ?></a>
     </div>
   </div>
 </header>
@@ -108,7 +120,7 @@ if ($isHome) {
     view('sections/about');
     view('sections/contact', ['errors' => $errors, 'old' => $old, 'notice' => $notice]);
 } else {
-    view('pages/' . $page, get_defined_vars());
+    view('pages/' . $page . ($page === 'privacy' ? '.' . Lang::code() : ''), get_defined_vars());
 }
 ?>
 </main>
@@ -116,25 +128,25 @@ if ($isHome) {
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <p class="footer-name">Saleh Ahmed</p>
-      <p>Websites voor lokale ondernemers. Persoonlijk geregeld, zonder vakjargon.</p>
+      <p><?= e(t('footer.tagline')) ?></p>
     </div>
-    <nav aria-label="Footer">
+    <nav aria-label="<?= e(t('nav.footer')) ?>">
       <ul class="footer-links">
-        <li><a href="<?= e($home) ?>#werk">Werk</a></li>
-        <li><a href="<?= e($home) ?>#contact">Contact</a></li>
+        <li><a href="<?= e($home) ?>#werk"><?= e(t('nav.work')) ?></a></li>
+        <li><a href="<?= e($home) ?>#contact"><?= e(t('nav.contact')) ?></a></li>
         <li><a href="mailto:<?= e($site['email']) ?>"><?= e($site['email']) ?></a></li>
-        <li><a href="<?= e(url('privacy')) ?>">Privacyverklaring</a></li>
+        <li><a href="<?= e(lurl('privacy')) ?>"><?= e(t('footer.privacy')) ?></a></li>
       </ul>
     </nav>
-    <p class="footer-note">Vonk Barbershop, Stevig Klus &amp; Renovatie en Rijdwerk Occasions zijn demoprojecten met verzonnen bedrijfsnamen. Ze laten zien wat ik voor jouw zaak kan bouwen.</p>
+    <p class="footer-note"><?= e(t('footer.note')) ?></p>
     <p class="footer-copy">&copy; <?= date('Y') ?> Saleh Ahmed</p>
   </div>
 </footer>
 <?php if ($page !== 'thanks'): ?>
-<aside class="sticky-cta" data-sticky-cta aria-label="Snel contact">
-  <a class="btn btn-primary" href="<?= e($home) ?>#contact">Vraag een gratis voorstel aan</a>
+<aside class="sticky-cta" data-sticky-cta aria-label="<?= e(t('nav.quick')) ?>">
+  <a class="btn btn-primary" href="<?= e($home) ?>#contact"><?= e(t('cta.proposal')) ?></a>
 <?php if ($site['whatsapp'] !== ''): ?>
-  <a class="btn btn-icon btn-whatsapp" href="<?= e(whatsapp_url($site)) ?>" rel="noopener" aria-label="Stuur me een WhatsApp-bericht"><svg aria-hidden="true" class="icon"><use href="#i-whatsapp"></use></svg></a>
+  <a class="btn btn-icon btn-whatsapp" href="<?= e(whatsapp_url($site)) ?>" rel="noopener" aria-label="<?= e(t('nav.whatsapp_label')) ?>"><svg aria-hidden="true" class="icon"><use href="#i-whatsapp"></use></svg></a>
 <?php endif; ?>
 </aside>
 <?php endif; ?>

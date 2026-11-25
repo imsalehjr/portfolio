@@ -14,7 +14,9 @@ The site content is in Dutch. Code and documentation are in English.
 - **Work section** with real screenshots (desktop + phone) of the three demo projects, benefits in client language, a "geschikt voor" line and a "Bekijk live demo" button. Until a demo URL is set, an honest "Live demo staat binnenkort online" label is shown instead of a dead link.
 - **Services, process (4 steps), why me, about me** and a **contact form** with WhatsApp and e-mail links.
 - **Sticky contact button on mobile** that hides itself when the hero buttons, the contact form or the page buttons are on screen.
-- **Privacy page (AVG/GDPR), thank-you page and 404 page.**
+- **Dutch and English.** The NL/EN switch in the header links to `/` and `/en/`. The thumb slides to the other language before the page changes, and the new page appears with a view transition.
+- **Light and dark mode** with an animated sun/moon toggle; follows the system setting by default.
+- **Privacy page (AVG/GDPR), thank-you page and 404 page**, in both languages.
 - **SEO:** meta description, canonical URL, Open Graph image (1200×630, so the link looks good in WhatsApp), schema.org `Person` + `ProfessionalService`, dynamic `sitemap.xml` and `robots.txt` (robots blocks everything unless `APP_ENV=production`).
 
 ## Tech
@@ -77,13 +79,13 @@ No database is needed.
 
 ## Change content
 
-Everything you will want to change lives in **`config/site.php`**:
+All texts live in **`lang/nl.php`** and **`lang/en.php`** (same keys in both files; the privacy statement is in `templates/pages/privacy.nl.php` and `privacy.en.php`). Personal settings live in **`config/site.php`**:
 
 - `email`, `whatsapp` (international format without `+`, for example `31612345678`) and `phone_display`. The WhatsApp buttons only appear once `whatsapp` is filled in.
 - `city` (shown in the about section when filled in).
-- `photo`: put `saleh-480.webp/.avif` and `saleh-960.webp/.avif` (portrait, 4:5) in `public/assets/img/` and set `'photo' => 'saleh'`.
+- Photos: the originals are in `assets-src/photos/`; `npm run build:photo` crops them and writes AVIF/WebP versions to `public/assets/img/`.
 - `projects[].demo_url`: the live demo links. The button appears automatically.
-- `response_time`: only promise what you can keep.
+- `response_time` (in the language files): only promise what you can keep.
 
 ## Build
 

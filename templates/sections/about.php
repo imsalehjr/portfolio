@@ -1,40 +1,47 @@
 <?php
-$hobbies = ['Elke dag sporten', 'Basketbal en voetbal', 'UFC kijken', 'Gamen', 'Anime, met One Piece op één', 'Fashion en parfums'];
+$img = static function (string $name, array $widths, string $sizes, string $alt, int $w, int $h): string {
+    $set = static fn (string $ext): string => implode(', ', array_map(static fn (int $x): string => url('assets/img/' . $name . '-' . $x . '.' . $ext) . ' ' . $x . 'w', $widths));
+    return '<picture>'
+        . '<source type="image/avif" srcset="' . e($set('avif')) . '" sizes="' . e($sizes) . '">'
+        . '<source type="image/webp" srcset="' . e($set('webp')) . '" sizes="' . e($sizes) . '">'
+        . '<img src="' . e(url('assets/img/' . $name . '-' . max($widths) . '.webp')) . '" alt="' . e($alt) . '" width="' . $w . '" height="' . $h . '" loading="lazy" decoding="async">'
+        . '</picture>';
+};
+$facts = tl('about.facts');
 ?>
 <section class="section about" id="over" aria-labelledby="over-title">
   <div class="wrap about-grid">
-    <figure class="about-photo<?= $site['photo'] === '' ? ' is-placeholder' : '' ?>">
-<?php if ($site['photo'] !== ''): ?>
-      <picture>
-        <source type="image/avif" srcset="<?= e(url('assets/img/' . $site['photo'] . '-480.avif')) ?> 480w, <?= e(url('assets/img/' . $site['photo'] . '-640.avif')) ?> 640w" sizes="(min-width: 64em) 24rem, 18rem">
-        <source type="image/webp" srcset="<?= e(url('assets/img/' . $site['photo'] . '-480.webp')) ?> 480w, <?= e(url('assets/img/' . $site['photo'] . '-640.webp')) ?> 640w" sizes="(min-width: 64em) 24rem, 18rem">
-        <img src="<?= e(url('assets/img/' . $site['photo'] . '-640.webp')) ?>" alt="Saleh Ahmed" width="640" height="800" loading="lazy" decoding="async">
-      </picture>
-<?php else: ?>
-      <span class="photo-initials" aria-hidden="true">SA</span>
-<?php endif; ?>
-      <figcaption class="photo-tag">Saleh<?= $site['city'] !== '' ? ', ' . e($site['city']) : '' ?></figcaption>
-    </figure>
+    <div class="about-photos" role="group" aria-label="<?= e(t('about.photos')) ?>">
+      <figure class="about-photo">
+        <?= $img($site['photo'], [480, 640], '(min-width: 64em) 22rem, 70vw', t('about.photo_main'), 640, 800) ?>
+        <figcaption class="photo-tag"><?= e(t('about.tag_main', ['city' => $site['city']])) ?></figcaption>
+      </figure>
+      <figure class="polaroid polaroid-style">
+        <?= $img('saleh-style', [240, 400], '(min-width: 64em) 10rem, 38vw', t('about.photo_style'), 400, 500) ?>
+        <figcaption><?= e(t('about.tag_style')) ?></figcaption>
+      </figure>
+      <figure class="polaroid polaroid-perfume">
+        <?= $img('saleh-perfume', [240, 400], '(min-width: 64em) 9rem, 32vw', t('about.photo_perfume'), 400, 500) ?>
+        <figcaption><?= e(t('about.tag_perfume')) ?></figcaption>
+      </figure>
+    </div>
     <div class="about-body">
-      <h2 id="over-title">Hoi, ik ben Saleh</h2>
-      <p>Ik woon in <?= e($site['city']) ?>, vlak bij Eindhoven, en studeer HBO-ICT aan Fontys. Daarvoor heb ik de MBO-opleiding Software Developer afgerond.</p>
-      <p>Websites bouwen begon voor mij als hobby: ik maakte ze voor mezelf, gewoon om te leren. Nu gebruik ik dat om ondernemers te helpen. Jij krijgt meer klanten via je website, zonder dat je je er zorgen over hoeft te maken.</p>
-      <p>Je hebt bij mij één aanspreekpunt: mij. Ik leg alles uit in gewone taal, in het Nederlands, Engels of Arabisch.</p>
+      <h2 id="over-title"><?= e(t('about.title')) ?></h2>
+      <p><?= e(t('about.p1', ['city' => $site['city']])) ?></p>
+      <p><?= e(t('about.p2')) ?></p>
+      <p><?= e(t('about.p3')) ?></p>
       <dl class="facts">
-        <div><dt>Opleiding</dt><dd>HBO-ICT bij Fontys</dd></div>
-        <div><dt>Achtergrond</dt><dd>MBO Software Developer</dd></div>
-<?php if ($site['city'] !== ''): ?>
-        <div><dt>Woonplaats</dt><dd><?= e($site['city']) ?> (<?= e($site['region']) ?>)</dd></div>
-<?php endif; ?>
-        <div><dt>Talen</dt><dd><?= e(implode(', ', $site['languages'])) ?></dd></div>
+<?php foreach ($facts as [$label, $value]): ?>
+        <div><dt><?= e($label) ?></dt><dd><?= e(str_replace('{city}', $site['city'], $value)) ?></dd></div>
+<?php endforeach; ?>
       </dl>
-      <h3 class="hobbies-title">Als ik niet aan websites werk</h3>
+      <h3 class="hobbies-title"><?= e(t('about.hobbies_title')) ?></h3>
       <ul class="hobbies">
-<?php foreach ($hobbies as $hobby): ?>
+<?php foreach (tl('about.hobbies') as $hobby): ?>
         <li><?= e($hobby) ?></li>
 <?php endforeach; ?>
       </ul>
-      <p class="honest">Eerlijk is eerlijk: de drie projecten op deze pagina zijn demo’s voor verzonnen bedrijven. Ze werken wel echt, zodat je precies ziet wat je krijgt. Jouw zaak kan de eerste echte klant zijn.</p>
+      <p class="honest"><?= e(t('about.honest')) ?></p>
     </div>
   </div>
 </section>

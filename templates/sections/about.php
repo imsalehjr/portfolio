@@ -13,10 +13,10 @@
     </figure>
     <div class="about-body">
       <h2 id="over-title">Hoi, ik ben Saleh</h2>
-      <p>Ik studeer HBO-ICT aan Fontys, met cybersecurity en AI als richting. Daarvoor heb ik de MBO-opleiding Software Developer afgerond. Naast mijn studie bouw ik websites voor ondernemers die een goede website willen, zonder gedoe en zonder vakjargon.</p>
+      <p>Ik studeer HBO-ICT aan Fontys. Daarvoor heb ik de MBO-opleiding Software Developer afgerond. Naast mijn studie bouw ik websites voor ondernemers die een goede website willen, zonder gedoe en zonder vakjargon.</p>
       <p>Je hebt bij mij één aanspreekpunt: mij. Ik leg uit wat ik doe in gewone taal en denk mee over wat jouw zaak echt nodig heeft.</p>
       <dl class="facts">
-        <div><dt>Opleiding</dt><dd>HBO-ICT bij Fontys (cybersecurity en AI)</dd></div>
+        <div><dt>Opleiding</dt><dd>HBO-ICT bij Fontys</dd></div>
         <div><dt>Achtergrond</dt><dd>MBO Software Developer</dd></div>
 <?php if ($site['city'] !== ''): ?>
         <div><dt>Gevestigd in</dt><dd><?= e($site['city']) ?></dd></div>

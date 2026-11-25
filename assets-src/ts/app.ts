@@ -209,7 +209,42 @@ function initForm(): void {
   });
 }
 
+function initTheme(): void {
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const meta = document.querySelector<HTMLMetaElement>('[data-theme-color]');
+  const root = document.documentElement;
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  if (!button) return;
+
+  const current = (): 'dark' | 'light' => {
+    const set = root.dataset.theme;
+    if (set === 'dark' || set === 'light') return set;
+    return system.matches ? 'dark' : 'light';
+  };
+
+  const sync = (): void => {
+    const dark = current() === 'dark';
+    button.setAttribute('aria-pressed', String(dark));
+    meta?.setAttribute('content', dark ? '#121017' : '#f6f5f9');
+  };
+
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      return sync();
+    }
+    sync();
+  });
+  system.addEventListener('change', sync);
+  sync();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
   initHeader();
   initStage();
   initStickyCta();

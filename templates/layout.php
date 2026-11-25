@@ -16,7 +16,7 @@ $home = $isHome ? '' : url('');
 <?php else: ?>
 <link rel="canonical" href="<?= e($canonicalUrl) ?>">
 <?php endif; ?>
-<meta name="theme-color" content="#f6f5f9">
+<meta name="theme-color" content="#f6f5f9" data-theme-color>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="Saleh Ahmed">
@@ -33,6 +33,7 @@ $home = $isHome ? '' : url('');
 <link rel="apple-touch-icon" href="<?= e(url('apple-touch-icon.png')) ?>">
 <link rel="preload" href="<?= e(url('assets/fonts/bricolage-grotesque.woff2')) ?>" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="<?= e(url('assets/fonts/geist.woff2')) ?>" as="font" type="font/woff2" crossorigin>
+<script src="<?= e(asset('js/theme.js')) ?>"></script>
 <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 <script src="<?= e(asset('js/app.js')) ?>" defer></script>
 <?php if ($isHome): ?>
@@ -47,7 +48,7 @@ $home = $isHome ? '' : url('');
             'url' => absolute_url(),
             'email' => 'mailto:' . $site['email'],
             'affiliation' => ['@type' => 'CollegeOrUniversity', 'name' => 'Fontys Hogescholen'],
-            'knowsAbout' => ['Webdevelopment', 'Cybersecurity', 'PHP', 'Websites voor ondernemers'],
+            'knowsAbout' => ['Webdevelopment', 'PHP', 'Websites voor ondernemers'],
         ],
         array_filter([
             '@type' => 'ProfessionalService',
@@ -83,7 +84,14 @@ $home = $isHome ? '' : url('');
         <li><a href="<?= e($home) ?>#over">Over mij</a></li>
       </ul>
     </nav>
-    <a class="btn btn-small btn-primary header-cta" href="<?= e($home) ?>#contact">Contact</a>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" hidden>
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        <span class="sr-only">Donkere modus</span>
+      </button>
+      <a class="btn btn-small btn-primary header-cta" href="<?= e($home) ?>#contact">Contact</a>
+    </div>
   </div>
 </header>
 <main id="main" tabindex="-1">

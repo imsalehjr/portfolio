@@ -280,3 +280,20 @@ document.addEventListener('DOMContentLoaded', () => {
   initStickyCta();
   initForm();
 });
+
+function loadMotion(): void {
+  const src = document.querySelector<HTMLScriptElement>('script[data-motion]')?.dataset.motion;
+  if (!src || reducedMotion.matches) return;
+  const inject = (): void => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    document.body.appendChild(script);
+  };
+  const idle = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+  if (idle) idle(inject, { timeout: 1500 });
+  else window.setTimeout(inject, 200);
+}
+
+if (document.readyState === 'complete') loadMotion();
+else window.addEventListener('load', loadMotion, { once: true });

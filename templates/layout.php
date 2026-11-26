@@ -41,7 +41,7 @@ $switchPath = in_array($page, ['home', 'privacy'], true) ? $path : '';
 <link rel="preload" href="<?= e(url('assets/fonts/geist.woff2')) ?>" as="font" type="font/woff2" crossorigin>
 <script src="<?= e(asset('js/theme.js')) ?>"></script>
 <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
-<script src="<?= e(asset('js/app.js')) ?>" defer></script>
+<script src="<?= e(asset('js/app.js')) ?>" data-motion="<?= e(asset('js/motion.js')) ?>" defer></script>
 <?php if ($isHome): ?>
 <script type="application/ld+json"><?= json_encode([
     '@context' => 'https://schema.org',

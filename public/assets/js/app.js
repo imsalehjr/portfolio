@@ -256,4 +256,19 @@
     initStickyCta();
     initForm();
   });
+  function loadMotion() {
+    const src = document.querySelector("script[data-motion]")?.dataset.motion;
+    if (!src || reducedMotion.matches) return;
+    const inject = () => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      document.body.appendChild(script);
+    };
+    const idle = window.requestIdleCallback;
+    if (idle) idle(inject, { timeout: 1500 });
+    else window.setTimeout(inject, 200);
+  }
+  if (document.readyState === "complete") loadMotion();
+  else window.addEventListener("load", loadMotion, { once: true });
 })();

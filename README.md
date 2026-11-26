@@ -16,6 +16,7 @@ The site content is in Dutch. Code and documentation are in English.
 - **Sticky contact button on mobile** that hides itself when the hero buttons, the contact form or the page buttons are on screen.
 - **Dutch and English.** The NL/EN switch in the header links to `/` and `/en/`. The thumb slides to the other language before the page changes, and the new page appears with a view transition.
 - **Light and dark mode** with an animated sun/moon toggle; follows the system setting by default.
+- **Motion layer** (GSAP + ScrollTrigger + SplitText, Lenis smooth scroll): section titles rise word by word, the project mockups move at different speeds while you scroll (depth), the four process steps fill in one after another, big buttons follow the cursor slightly and the "why" cards get a soft spotlight under the cursor. Everything is off with `prefers-reduced-motion`, and in-page links still move keyboard focus to their target.
 - **Privacy page (AVG/GDPR), thank-you page and 404 page**, in both languages.
 - **SEO:** meta description, canonical URL, Open Graph image (1200×630, so the link looks good in WhatsApp), schema.org `Person` + `ProfessionalService`, dynamic `sitemap.xml` and `robots.txt` (robots blocks everything unless `APP_ENV=production`).
 
@@ -24,6 +25,7 @@ The site content is in Dutch. Code and documentation are in English.
 - PHP 8.2+ (no framework, no database), HTML, CSS, TypeScript.
 - PHP is only used where it is really needed: rendering the CSRF token, the contact form handler and small page includes.
 - esbuild for TypeScript and minification, sharp for images, Playwright for the OG image.
+- GSAP 3 (free, including SplitText) and Lenis (MIT), bundled into `motion.js`. That file is loaded only after the page has finished loading and never for visitors who prefer reduced motion, so it does not slow down the first paint.
 - Fonts: Bricolage Grotesque (variable, weight + width) and Geist, both self-hosted (SIL Open Font License, licenses in `public/assets/fonts`).
 - PHPMailer is bundled in `lib/` (same as in my other projects).
 
@@ -49,7 +51,7 @@ Tested: time trap, honeypot, forged time token, missing CSRF token, XSS in every
 
 ## Quality
 
-- Lighthouse (mobile and desktop): 100 for performance, accessibility, best practices and SEO (measured locally).
+- Lighthouse (measured locally, after the motion layer): desktop 100 on all four; mobile 97 performance and 100 for accessibility, best practices and SEO.
 - axe-core: 0 violations on all pages at 390 px and 1440 px, including the form error states.
 - No comments in HTML, CSS or JS; minified CSS/JS is served automatically when `APP_ENV` is not `local`.
 
@@ -91,7 +93,7 @@ All texts live in **`lang/nl.php`** and **`lang/en.php`** (same keys in both fil
 
 ```bash
 npm install
-npm run build          # type-check, then build app.js/app.css and the .min versions
+npm run build          # type-check, then build app.js, motion.js, app.css and the .min versions
 npm run build:images   # convert assets-src/screens/*.png to AVIF + WebP in several widths
 CHROME_PATH=... node scripts/render-og.mjs   # regenerate og.jpg and the favicons
 ```

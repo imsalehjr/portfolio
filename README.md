@@ -110,7 +110,7 @@ The built files are committed, so the server does not need Node.
 
 - **Domain:** `salehahmed.nl` (your own name builds trust; `.nl` feels local to Dutch clients). Register it at any registrar, for example TransIP. Domain and hosting don't have to be at the same company: you can point the domain to any host through DNS.
 - **Hosting for this site:** a regular shared PHP host with SSL and e-mail on your own domain is enough (PHP 8.2+, `.htaccess`/mod_rewrite). Free hosts often block `mail()` and add restrictions, which is a risk for the one form that brings in clients.
-- **E-mail:** use an address on your domain (for example `hallo@salehahmed.nl`) and send the form mail through that mailbox's SMTP server, or through a service like Brevo. Set SPF/DKIM records so the mails don't end up in spam.
+- **E-mail:** use an address on your domain (`contact@salehahmed.nl`) and send the form mail through that mailbox's SMTP server, or through a service like Brevo. Set SPF/DKIM records so the mails don't end up in spam.
 - **Demos:** the three demo projects need PHP + MySQL. Subdomains like `vonk.salehahmed.nl` look more professional than a free-host address. Before putting them online: make the demo admin accounts read-only (or block uploads) and reset the demo database every night, so visitors can't leave junk behind. Translate Vonk Barbershop to Dutch before sending it to Dutch clients.
 
 ## License

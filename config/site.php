@@ -5,8 +5,8 @@ declare(strict_types=1);
 return [
     'name' => 'Saleh Ahmed',
     'email' => 'salehahmedjr@gmail.com',
-    'phone_display' => '06 87 44 45 53',
-    'whatsapp' => '31687444553',
+    'phone_display' => '06 82 19 30 50',
+    'whatsapp' => '31682193050',
     'city' => 'Veghel',
     'photo' => 'saleh',
 

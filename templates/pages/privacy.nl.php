@@ -25,9 +25,10 @@
 
     <h2>Cookies en statistieken</h2>
     <p>Deze website gebruikt één functionele cookie. Die zorgt ervoor dat het contactformulier veilig werkt (bescherming tegen misbruik) en verdwijnt als je je browser sluit. Kies je zelf voor de lichte of donkere modus, dan onthoudt je browser die keuze op je eigen apparaat. Die keuze wordt niet naar mij verstuurd. Er zijn geen tracking-, advertentie- of analysecookies. Daarom zie je ook geen cookiemelding.</p>
+    <p>Om te zien hoeveel mensen mijn website bezoeken, gebruik ik Umami. Umami plaatst geen cookies en slaat geen IP-adressen of andere gegevens op waarmee je te herkennen bent. Ik zie alleen totalen, zoals het aantal bezoekers per dag, uit welk land ze komen, welke pagina’s ze bekijken en of ze op de WhatsApp- of mailknop klikken. Die gegevens staan op servers in de Europese Unie en worden na 6 maanden verwijderd.</p>
 
     <h2>Wie heeft er nog meer toegang?</h2>
-    <p>De website en e-mail staan bij een hostingbedrijf. Dat bedrijf verwerkt de gegevens alleen in mijn opdracht en mag ze niet voor iets anders gebruiken. Links naar WhatsApp of naar de demoprojecten openen een andere website. Daar geldt de privacyverklaring van die website.</p>
+    <p>De website en e-mail staan bij een hostingbedrijf. Dat bedrijf verwerkt de gegevens alleen in mijn opdracht en mag ze niet voor iets anders gebruiken. Voor de bezoekersstatistieken gebruik ik Umami (zie hierboven). Links naar WhatsApp of naar de demoprojecten openen een andere website. Daar geldt de privacyverklaring van die website.</p>
 
     <h2>Beveiliging</h2>
     <p>De website gebruikt een beveiligde verbinding (https). Het formulier is beschermd tegen spam en tegen veelvoorkomende aanvallen, en gegevens worden niet langer bewaard dan nodig.</p>

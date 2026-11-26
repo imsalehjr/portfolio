@@ -9,6 +9,7 @@ return [
     'whatsapp' => '31682193050',
     'city' => 'Veghel',
     'photo' => 'saleh',
+    'umami_id' => 'a4f3f741-8c0d-419a-b634-9e98cdafbb90',
 
     'projects' => [
         [

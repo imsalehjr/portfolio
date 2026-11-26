@@ -25,9 +25,10 @@
 
     <h2>Cookies and statistics</h2>
     <p>This website uses one functional cookie. It makes sure the contact form works securely (protection against abuse) and disappears when you close your browser. If you choose light or dark mode yourself, your browser remembers that choice on your own device. That choice is not sent to me. There are no tracking, advertising or analytics cookies, which is why you don’t see a cookie banner.</p>
+    <p>To see how many people visit my website, I use Umami. Umami sets no cookies and does not store IP addresses or any other details that could identify you. I only see totals, such as the number of visitors per day, which country they come from, which pages they view and whether they click the WhatsApp or email button. This data is stored on servers in the European Union and deleted after 6 months.</p>
 
     <h2>Who else has access?</h2>
-    <p>The website and email are hosted by a hosting company. That company only processes the data on my behalf and may not use it for anything else. Links to WhatsApp or to the demo projects open another website, where that website’s privacy statement applies.</p>
+    <p>The website and email are hosted by a hosting company. That company only processes the data on my behalf and may not use it for anything else. For visitor statistics I use Umami (see above). Links to WhatsApp or to the demo projects open another website, where that website’s privacy statement applies.</p>
 
     <h2>Security</h2>
     <p>The website uses a secure connection (https). The form is protected against spam and common attacks, and details are not kept longer than necessary.</p>

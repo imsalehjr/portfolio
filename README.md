@@ -18,6 +18,7 @@ The site content is in Dutch. Code and documentation are in English.
 - **Light and dark mode** with an animated sun/moon toggle; follows the system setting by default.
 - **Motion layer** (GSAP + ScrollTrigger + SplitText, Lenis smooth scroll): section titles rise word by word, the project mockups move at different speeds while you scroll (depth), the four process steps fill in one after another, big buttons follow the cursor slightly and the "why" cards get a soft spotlight under the cursor. Everything is off with `prefers-reduced-motion`, and in-page links still move keyboard focus to their target.
 - **Privacy page (AVG/GDPR), thank-you page and 404 page**, in both languages.
+- **Visitor statistics** with Umami Cloud (EU region, cookieless, no personal data): pageviews per country/page plus `whatsapp-click`, `email-click` and `demo-click` events. Only loaded when `APP_ENV=production`; the CSP allows exactly `cloud.umami.is` (script) and `gateway.umami.is` (data). Explained on the privacy page.
 - **SEO:** meta description, canonical URL, Open Graph image (1200×630, so the link looks good in WhatsApp), schema.org `Person` + `ProfessionalService`, dynamic `sitemap.xml` and `robots.txt` (robots blocks everything unless `APP_ENV=production`).
 
 ## Tech

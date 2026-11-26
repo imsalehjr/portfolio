@@ -29,7 +29,7 @@
           <p class="project-suited"><strong><?= e(t('work.suited')) ?></strong> <?= e(t($k . 'suited')) ?></p>
           <div class="project-actions">
 <?php if ($p['demo_url'] !== ''): ?>
-            <a class="btn btn-dark" href="<?= e($p['demo_url']) ?>" target="_blank" rel="noopener"><?= e(t('work.demo')) ?><span class="sr-only"><?= e(t('work.demo_sr', ['name' => $p['name']])) ?></span><svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+            <a class="btn btn-dark" href="<?= e($p['demo_url']) ?>" target="_blank" rel="noopener" data-umami-event="demo-click" data-umami-event-project="<?= e($p['slug']) ?>"><?= e(t('work.demo')) ?><span class="sr-only"><?= e(t('work.demo_sr', ['name' => $p['name']])) ?></span><svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
 <?php else: ?>
             <span class="soon"><?= e(t('work.soon')) ?></span>
 <?php endif; ?>

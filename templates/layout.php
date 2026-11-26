@@ -42,6 +42,9 @@ $switchPath = in_array($page, ['home', 'privacy'], true) ? $path : '';
 <script src="<?= e(asset('js/theme.js')) ?>"></script>
 <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 <script src="<?= e(asset('js/app.js')) ?>" data-motion="<?= e(asset('js/motion.js')) ?>" defer></script>
+<?php if (Env::get('APP_ENV') === 'production' && ($site['umami_id'] ?? '') !== ''): ?>
+<script src="https://cloud.umami.is/script.js" data-website-id="<?= e($site['umami_id']) ?>" data-domains="salehahmed.nl" defer></script>
+<?php endif; ?>
 <?php if ($isHome): ?>
 <script type="application/ld+json"><?= json_encode([
     '@context' => 'https://schema.org',
@@ -134,7 +137,7 @@ if ($isHome) {
       <ul class="footer-links">
         <li><a href="<?= e($home) ?>#werk"><?= e(t('nav.work')) ?></a></li>
         <li><a href="<?= e($home) ?>#contact"><?= e(t('nav.contact')) ?></a></li>
-        <li><a href="mailto:<?= e($site['email']) ?>"><?= e($site['email']) ?></a></li>
+        <li><a href="mailto:<?= e($site['email']) ?>" data-umami-event="email-click"><?= e($site['email']) ?></a></li>
         <li><a href="<?= e(lurl('privacy')) ?>"><?= e(t('footer.privacy')) ?></a></li>
       </ul>
     </nav>
@@ -146,7 +149,7 @@ if ($isHome) {
 <aside class="sticky-cta" data-sticky-cta aria-label="<?= e(t('nav.quick')) ?>">
   <a class="btn btn-primary" href="<?= e($home) ?>#contact"><?= e(t('cta.proposal')) ?></a>
 <?php if ($site['whatsapp'] !== ''): ?>
-  <a class="btn btn-icon btn-whatsapp" href="<?= e(whatsapp_url($site)) ?>" rel="noopener" aria-label="<?= e(t('nav.whatsapp_label')) ?>"><svg aria-hidden="true" class="icon"><use href="#i-whatsapp"></use></svg></a>
+  <a class="btn btn-icon btn-whatsapp" href="<?= e(whatsapp_url($site)) ?>" rel="noopener" data-umami-event="whatsapp-click" aria-label="<?= e(t('nav.whatsapp_label')) ?>"><svg aria-hidden="true" class="icon"><use href="#i-whatsapp"></use></svg></a>
 <?php endif; ?>
 </aside>
 <?php endif; ?>

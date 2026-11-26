@@ -12,9 +12,9 @@ $time = t('response_time');
       <p><?= e(t('contact.intro', ['time' => $time])) ?></p>
       <ul class="contact-direct">
 <?php if ($site['whatsapp'] !== ''): ?>
-        <li><a class="direct-link" href="<?= e(whatsapp_url($site)) ?>" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span><strong><?= e(t('contact.whatsapp')) ?></strong><?= e($site['phone_display']) ?></span></a></li>
+        <li><a class="direct-link" href="<?= e(whatsapp_url($site)) ?>" rel="noopener" data-umami-event="whatsapp-click"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span><strong><?= e(t('contact.whatsapp')) ?></strong><?= e($site['phone_display']) ?></span></a></li>
 <?php endif; ?>
-        <li><a class="direct-link" href="mailto:<?= e($site['email']) ?>"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span><strong><?= e(t('contact.email')) ?></strong><?= e($site['email']) ?></span></a></li>
+        <li><a class="direct-link" href="mailto:<?= e($site['email']) ?>" data-umami-event="email-click"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span><strong><?= e(t('contact.email')) ?></strong><?= e($site['email']) ?></span></a></li>
       </ul>
     </div>
 

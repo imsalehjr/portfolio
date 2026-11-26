@@ -155,7 +155,6 @@ return [
         ],
         'hobbies_title' => 'Als ik niet aan websites werk',
         'hobbies' => ['Elke dag sporten', 'Basketbal en voetbal', 'UFC kijken', 'Gamen', 'Anime, met One Piece op één', 'Fashion en parfums'],
-        'honest' => 'Eerlijk is eerlijk: de drie projecten op deze pagina zijn demo’s voor verzonnen bedrijven. Ze werken wel echt, zodat je precies ziet wat je krijgt. Jouw zaak kan de eerste echte klant zijn.',
     ],
     'contact' => [
         'title' => 'Vertel me over je zaak',

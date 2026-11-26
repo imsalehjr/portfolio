@@ -155,7 +155,6 @@ return [
         ],
         'hobbies_title' => 'When I’m not building websites',
         'hobbies' => ['Working out every day', 'Basketball and football', 'Watching UFC', 'Gaming', 'Anime, One Piece first', 'Fashion and perfume'],
-        'honest' => 'To be honest: the three projects on this page are demos for made-up businesses. They really work, so you can see exactly what you get. Your business could be the first real client.',
     ],
     'contact' => [
         'title' => 'Tell me about your business',

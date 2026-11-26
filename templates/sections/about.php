@@ -41,7 +41,6 @@ $facts = tl('about.facts');
         <li><?= e($hobby) ?></li>
 <?php endforeach; ?>
       </ul>
-      <p class="honest"><?= e(t('about.honest')) ?></p>
     </div>
   </div>
 </section>

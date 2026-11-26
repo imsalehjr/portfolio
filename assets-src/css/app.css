@@ -1287,13 +1287,6 @@ main:focus {
   font-weight: 600;
 }
 
-.about-body > .honest {
-  margin-top: 1.8rem;
-  padding-left: 1rem;
-  border-left: 3px solid var(--pink);
-  font-size: 1rem;
-}
-
 .contact {
   background: var(--surface);
   border-radius: var(--radius-l) var(--radius-l) 0 0;

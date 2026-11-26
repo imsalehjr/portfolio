@@ -11,18 +11,10 @@ $facts = tl('about.facts');
 ?>
 <section class="section about" id="over" aria-labelledby="over-title">
   <div class="wrap about-grid">
-    <div class="about-photos" role="group" aria-label="<?= e(t('about.photos')) ?>">
+    <div class="about-photos">
       <figure class="about-photo">
         <?= $img($site['photo'], [480, 640], '(min-width: 64em) 22rem, 70vw', t('about.photo_main'), 640, 800) ?>
-        <figcaption class="photo-tag"><?= e(t('about.tag_main', ['city' => $site['city']])) ?></figcaption>
-      </figure>
-      <figure class="polaroid polaroid-style">
-        <?= $img('saleh-style', [240, 400], '(min-width: 64em) 10rem, 38vw', t('about.photo_style'), 400, 500) ?>
-        <figcaption><?= e(t('about.tag_style')) ?></figcaption>
-      </figure>
-      <figure class="polaroid polaroid-perfume">
-        <?= $img('saleh-perfume', [240, 400], '(min-width: 64em) 9rem, 32vw', t('about.photo_perfume'), 400, 500) ?>
-        <figcaption><?= e(t('about.tag_perfume')) ?></figcaption>
+        <figcaption class="photo-tag"><?= e(t('about.tag_main')) ?></figcaption>
       </figure>
     </div>
     <div class="about-body">

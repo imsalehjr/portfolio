@@ -1045,45 +1045,12 @@ main:focus {
 }
 .about-photos {
   position: relative;
-  width: min(100%, 26rem);
-  padding: 1.5rem 3.5rem 4.5rem 1rem;
+  width: min(100%, 24rem);
+  padding: 0 14px 14px 0;
   justify-self: center;
 }
 .about-photos .about-photo {
   width: 100%;
-}
-.polaroid {
-  position: absolute;
-  margin: 0;
-  padding: 0.45rem 0.45rem 0.4rem;
-  border-radius: 0.9rem;
-  background: var(--surface);
-  box-shadow: 0 18px 36px -18px rgb(22 19 29 / 0.55);
-  border: 1px solid var(--line);
-}
-.polaroid img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 0.6rem;
-}
-.polaroid figcaption {
-  padding-top: 0.3rem;
-  text-align: center;
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-.polaroid-style {
-  right: 0;
-  bottom: 0;
-  width: 42%;
-  rotate: 7deg;
-}
-.polaroid-perfume {
-  left: -0.75rem;
-  top: 0;
-  width: 33%;
-  rotate: -9deg;
 }
 .photo-initials {
   display: grid;
@@ -1407,12 +1374,6 @@ main:focus {
     padding: 0.45rem 0.75rem;
     font-size: 0.9rem;
   }
-  .about-photos {
-    padding: 1.25rem 2.5rem 4rem 1.75rem;
-  }
-  .polaroid-perfume {
-    left: 0;
-  }
   .hero-actions .btn {
     flex: 1 1 100%;
   }
@@ -1595,14 +1556,6 @@ main:focus {
   }
   .lang-toggle.is-en:not(.is-switching):hover .lang-thumb {
     transform: translateX(calc(100% - 0.3rem));
-  }
-  .polaroid {
-    transition: rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .polaroid:hover {
-    rotate: 0deg;
-    transform: scale(1.08);
-    z-index: 2;
   }
   .hello img {
     transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);

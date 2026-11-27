@@ -119,12 +119,13 @@ return [
         'intro' => 'Clear prices, agreed upfront. You pay once for your website and know exactly what you get.',
         'offer_tag' => 'Launch offer',
         'offer' => 'My first three clients get 30% off. All I ask in return is an honest review and permission to show your website in my portfolio.',
+        'pick' => 'My pick',
         'from' => 'from',
         'plans' => [
             [
                 'name' => 'Start',
                 'for' => 'For freelancers and small businesses that want to be found online.',
-                'price' => '€495',
+                'price' => '€695',
                 'from' => false,
                 'items' => ['One clear page', 'Works well on phone and computer', 'Contact form and WhatsApp button', 'Basics for being found on Google'],
             ],
@@ -133,7 +134,7 @@ return [
                 'for' => 'For barbers, contractors and shops that want to show more.',
                 'price' => '€895',
                 'from' => false,
-                'items' => ['Up to five pages', 'Photos of your work and reviews', 'Your service area and opening hours', 'Help with your Google Business Profile'],
+                'items' => ['Everything in Start', 'Up to five pages', 'Photos of your work and reviews', 'Your service area and opening hours', 'Help with your Google Business Profile'],
             ],
             [
                 'name' => 'Pro',

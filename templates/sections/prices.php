@@ -7,8 +7,8 @@
     <p class="intro-offer"><span class="sticker"><?= e(t('prices.offer_tag')) ?></span> <?= e(t('prices.offer')) ?></p>
     <ul class="plans">
 <?php foreach (tl('prices.plans') as $i => $plan): ?>
-      <li class="plan<?= $i === 2 ? ' plan-featured' : '' ?>">
-        <h3 class="plan-name"><?= e($plan['name']) ?></h3>
+      <li class="plan<?= $i === 1 ? ' plan-featured' : '' ?>">
+        <h3 class="plan-name"><?= e($plan['name']) ?><?php if ($i === 1): ?> <span class="sticker"><?= e(t('prices.pick')) ?></span><?php endif; ?></h3>
         <p class="plan-for"><?= e($plan['for']) ?></p>
         <p class="plan-price"><?php if ($plan['from']): ?><span class="plan-from"><?= e(t('prices.from')) ?></span> <?php endif; ?><span class="plan-amount"><?= e($plan['price']) ?></span></p>
         <ul class="plan-list">

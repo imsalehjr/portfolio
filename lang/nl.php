@@ -119,12 +119,13 @@ return [
         'intro' => 'Duidelijke prijzen, vooraf afgesproken. Je betaalt één keer voor je website en weet precies wat je krijgt.',
         'offer_tag' => 'Introductie',
         'offer' => 'Mijn eerste drie klanten krijgen 30% korting. Daarvoor vraag ik alleen een eerlijke review en of ik je website in mijn portfolio mag laten zien.',
+        'pick' => 'Mijn aanrader',
         'from' => 'vanaf',
         'plans' => [
             [
                 'name' => 'Start',
                 'for' => 'Voor zzp’ers en kleine zaken die online gevonden willen worden.',
-                'price' => '€495',
+                'price' => '€695',
                 'from' => false,
                 'items' => ['Eén overzichtelijke pagina', 'Werkt goed op telefoon en computer', 'Contactformulier en WhatsApp-knop', 'Basis voor gevonden worden in Google'],
             ],
@@ -133,7 +134,7 @@ return [
                 'for' => 'Voor kapsalons, klusbedrijven en winkels die meer willen laten zien.',
                 'price' => '€895',
                 'from' => false,
-                'items' => ['Tot vijf pagina’s', 'Foto’s van je werk en reviews', 'Je werkgebied en openingstijden', 'Hulp met je Google Bedrijfsprofiel'],
+                'items' => ['Alles uit Start', 'Tot vijf pagina’s', 'Foto’s van je werk en reviews', 'Je werkgebied en openingstijden', 'Hulp met je Google Bedrijfsprofiel'],
             ],
             [
                 'name' => 'Pro',

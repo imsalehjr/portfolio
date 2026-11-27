@@ -92,6 +92,7 @@ $switchPath = in_array($page, ['home', 'privacy'], true) ? $path : '';
       <ul>
         <li><a href="<?= e($home) ?>#werk"><?= e(t('nav.work')) ?></a></li>
         <li><a href="<?= e($home) ?>#diensten"><?= e(t('nav.services')) ?></a></li>
+        <li><a href="<?= e($home) ?>#prijzen"><?= e(t('nav.prices')) ?></a></li>
         <li><a href="<?= e($home) ?>#werkwijze"><?= e(t('nav.process')) ?></a></li>
         <li><a href="<?= e($home) ?>#over"><?= e(t('nav.about')) ?></a></li>
       </ul>
@@ -118,6 +119,7 @@ if ($isHome) {
     view('sections/hero');
     view('sections/work');
     view('sections/services');
+    view('sections/prices');
     view('sections/process');
     view('sections/why');
     view('sections/about');

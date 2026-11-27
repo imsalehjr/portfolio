@@ -15,7 +15,7 @@ return [
         [
             'slug' => 'vonk',
             'name' => 'Vonk Barbershop',
-            'demo_url' => '',
+            'demo_url' => 'https://vonk.salehahmed.nl',
             'desktop' => 'vonk-desktop',
             'mobile' => 'vonk-booking-mobile',
             'hero' => 'vonk-mobile',
@@ -23,7 +23,7 @@ return [
         [
             'slug' => 'stevig',
             'name' => 'Stevig Klus & Renovatie',
-            'demo_url' => '',
+            'demo_url' => 'https://stevig.salehahmed.nl',
             'desktop' => 'stevig-desktop',
             'mobile' => 'stevig-quote-mobile',
             'hero' => 'stevig-mobile',
@@ -31,7 +31,7 @@ return [
         [
             'slug' => 'rijdwerk',
             'name' => 'Rijdwerk Occasions',
-            'demo_url' => '',
+            'demo_url' => 'https://rijdwerk.salehahmed.nl',
             'desktop' => 'rijdwerk-desktop',
             'mobile' => 'rijdwerk-catalog-mobile',
             'hero' => 'rijdwerk-mobile',

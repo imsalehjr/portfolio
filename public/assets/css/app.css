@@ -538,6 +538,10 @@ main:focus {
   object-fit: cover;
   border: 2px solid var(--pink);
 }
+.hello .hello-logo {
+  border-radius: 0.75rem;
+  border: 0;
+}
 .sparkles {
   display: inline-block;
   width: 0.7em;

@@ -7,10 +7,14 @@ $time = t('response_time');
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="hello">
+<?php if ($site['photo']): ?>
         <picture>
-          <source type="image/avif" srcset="<?= e(url('assets/img/saleh-avatar-96.avif')) ?> 1x, <?= e(url('assets/img/saleh-avatar-192.avif')) ?> 2x">
-          <img src="<?= e(url('assets/img/saleh-avatar-96.webp')) ?>" srcset="<?= e(url('assets/img/saleh-avatar-192.webp')) ?> 2x" alt="" width="48" height="48" fetchpriority="high">
+          <source type="image/avif" srcset="<?= e(url('assets/img/' . $site['photo'] . '-avatar-96.avif')) ?> 1x, <?= e(url('assets/img/' . $site['photo'] . '-avatar-192.avif')) ?> 2x">
+          <img src="<?= e(url('assets/img/' . $site['photo'] . '-avatar-96.webp')) ?>" srcset="<?= e(url('assets/img/' . $site['photo'] . '-avatar-192.webp')) ?> 2x" alt="" width="48" height="48" fetchpriority="high">
         </picture>
+<?php else: ?>
+        <img class="hello-logo" src="<?= e(url('assets/img/logo.svg')) ?>" alt="" width="48" height="48">
+<?php endif; ?>
         <span><?= e(t('hero.hello', ['city' => $site['city']])) ?></span>
       </p>
       <h1 id="hero-title" class="hero-title">

@@ -49,7 +49,7 @@ $switchPath = in_array($page, ['home', 'privacy'], true) ? $path : '';
 <script type="application/ld+json"><?= json_encode([
     '@context' => 'https://schema.org',
     '@graph' => [
-        [
+        array_filter([
             '@type' => 'Person',
             '@id' => absolute_url('#saleh'),
             'name' => $site['name'],
@@ -59,8 +59,8 @@ $switchPath = in_array($page, ['home', 'privacy'], true) ? $path : '';
             'affiliation' => ['@type' => 'CollegeOrUniversity', 'name' => 'Fontys Hogescholen'],
             'knowsAbout' => ['Webdevelopment', 'PHP', 'Websites voor ondernemers'],
             'knowsLanguage' => ['nl', 'en', 'ar'],
-            'image' => absolute_url('assets/img/saleh-640.webp'),
-        ],
+            'image' => $site['photo'] ? absolute_url('assets/img/' . $site['photo'] . '-640.webp') : null,
+        ]),
         array_filter([
             '@type' => 'ProfessionalService',
             '@id' => absolute_url('#dienst'),

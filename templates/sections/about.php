@@ -13,7 +13,11 @@ $facts = tl('about.facts');
   <div class="wrap about-grid">
     <div class="about-photos">
       <figure class="about-photo">
+<?php if ($site['photo']): ?>
         <?= $img($site['photo'], [480, 640], '(min-width: 64em) 22rem, 70vw', t('about.photo_main'), 640, 800) ?>
+<?php else: ?>
+        <span class="photo-initials" aria-hidden="true">SA</span>
+<?php endif; ?>
         <figcaption class="photo-tag"><?= e(t('about.tag_main')) ?></figcaption>
       </figure>
     </div>

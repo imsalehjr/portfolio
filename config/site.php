@@ -8,7 +8,7 @@ return [
     'phone_display' => '06 82 19 30 50',
     'whatsapp' => '31682193050',
     'city' => 'Veghel',
-    'photo' => 'saleh',
+    'photo' => null,
     'umami_id' => 'a4f3f741-8c0d-419a-b634-9e98cdafbb90',
 
     'projects' => [

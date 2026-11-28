@@ -86,7 +86,7 @@ All texts live in **`lang/nl.php`** and **`lang/en.php`** (same keys in both fil
 
 - `email`, `whatsapp` (international format without `+`, for example `31612345678`) and `phone_display`. The WhatsApp buttons only appear once `whatsapp` is filled in.
 - `city` (shown in the about section when filled in).
-- Photos: the originals are in `assets-src/photos/`; `npm run build:photo` crops them and writes AVIF/WebP versions to `public/assets/img/`.
+- Photos: put an original in `assets-src/photos/`, run `npm run build:photo` (AVIF/WebP to `public/assets/img/`) and set `photo` in `config/site.php`. With `photo` set to `null` the site shows the SA initials and logo instead.
 - `projects[].demo_url`: the live demo links. The button appears automatically.
 - `response_time` (in the language files): only promise what you can keep.
 
